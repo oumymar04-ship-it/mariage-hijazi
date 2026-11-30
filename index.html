@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vous êtes invité·e au mariage de Mr &amp; Mrs Hijazi, le 13 décembre 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mariage de Mr &amp; Mrs Hijazi">
+<meta property="og:description" content="Vous êtes invité·e. Ouvrez l'enveloppe pour découvrir l'invitation.">
+<meta property="og:image" content="https://TON-SITE.vercel.app/assets/affiche.jpg">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}html{-webkit-text-size-adjust:100%}</style>
+<title>Mariage Hijazi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&family=Amiri:wght@400;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Layout: one narrow column (max 520px) of arched frames and soft cards, behind a full-screen envelope that opens on tap.
+   Single committed look (letterpress ivory and gold), so no dark variant on purpose. */
+:root {
+  --ivory: #FAF3E6;
+  --paper: #FFFAF0;
+  --gold: #B58E42;
+  --gold-deep: #8B6A2B;
+  --wine: #6B1D2C;
+  --ink: #3B2F25;
+  --muted: #6F604E;
+  --line: #E3D2AE;
+  --f-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --f-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --f-sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --f-ar: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+  color-scheme: light;
+}
+html.locked { overflow: hidden; }
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background-image: radial-gradient(ellipse at 50% 0%, #FFF9EC 0%, var(--ivory) 60%);
+  background-repeat: no-repeat;
+}
+* { box-sizing: border-box; }
+.wrap { max-width: 520px; margin: 0 auto; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+
+/* ---------- Gate (envelope) ---------- */
+.gate {
+  position: fixed; inset: 0; z-index: 50;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 24px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: radial-gradient(ellipse at 50% 28%, #FFF9EC 0%, #F2E4C6 75%);
+  transition: opacity .8s ease, visibility .8s;
+  text-align: center;
+}
+.js .gate { display: flex; }
+.gate.done { opacity: 0; visibility: hidden; }
+.gate-kicker { font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; }
+.gate-names { font-family: var(--f-script); font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1.1; color: var(--wine); }
+.gate-hint { font-family: var(--f-serif); font-style: italic; font-size: 1.1rem; color: var(--muted); }
+
+.env { position: relative; width: min(320px, 82vw); aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+.env > * { position: absolute; pointer-events: none; }
+.env-back { inset: 0; border-radius: 8px; background: linear-gradient(160deg, #EBD9AF, #DCC48F); box-shadow: 0 20px 44px rgba(90, 62, 20, .22); }
+.env-letter {
+  left: 7%; right: 7%; top: 6%; bottom: 6%; z-index: 2;
+  border-radius: 4px; background: var(--paper); border: 1px solid var(--line);
+  display: grid; place-items: center;
+  font-family: var(--f-script); font-size: 1.9rem; color: var(--gold-deep);
+  transition: transform .9s .35s cubic-bezier(.2, .8, .2, 1);
+}
+.env-front { inset: 0; z-index: 3; border-radius: 8px; background: linear-gradient(160deg, #F4E6C4, #E6D2A3); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+.env-flap {
+  left: 0; right: 0; top: 0; height: 58%; z-index: 4;
+  background: linear-gradient(180deg, #E0C894, #EAD8AB);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transition: transform .7s ease, z-index 0s .35s;
+}
+.env-seal {
+  left: 50%; top: 58%; width: 64px; height: 64px; margin: -32px 0 0 -32px; z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #EBD293, #B58E42 60%, #8B6A2B);
+  box-shadow: 0 4px 12px rgba(80, 50, 10, .4), inset 0 0 0 3px rgba(255, 248, 224, .35);
+  display: grid; place-items: center;
+  font-family: var(--f-script); font-size: 1.35rem; color: #FFF6DC;
+  transition: opacity .35s, transform .35s;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { box-shadow: 0 4px 12px rgba(80, 50, 10, .4), 0 0 0 0 rgba(181, 142, 66, .45), inset 0 0 0 3px rgba(255, 248, 224, .35); } 50% { box-shadow: 0 4px 12px rgba(80, 50, 10, .4), 0 0 0 14px rgba(181, 142, 66, 0), inset 0 0 0 3px rgba(255, 248, 224, .35); } }
+.env.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.env.open .env-letter { transform: translateY(-54%); }
+.env.open .env-seal { opacity: 0; transform: scale(.6); animation: none; }
+
+/* ---------- Intro video ---------- */
+.intro { position: fixed; inset: 0; z-index: 60; background: #000; opacity: 0; transition: opacity .8s ease; }
+.intro.show { opacity: 1; }
+.intro video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+@media (min-aspect-ratio: 1/1) { .intro video { object-fit: contain; } }
+.skip { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); padding: 11px 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .35); color: #fff; font: 500 .72rem/1 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.poster img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--gold); box-shadow: 0 16px 36px rgba(60, 40, 10, .25); }
+
+/* ---------- Sections ---------- */
+section { text-align: center; padding-block: 52px; }
+section + section { border-top: 1px solid var(--line); }
+.kicker { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); font-weight: 500; margin: 0 0 6px; }
+h2 { font-family: var(--f-serif); font-style: italic; font-weight: 500; font-size: 2.1rem; line-height: 1.15; color: var(--gold-deep); margin: 0; text-wrap: balance; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 16px auto 28px; width: 160px; color: var(--gold); }
+.orn::before, .orn::after { content: ""; flex: 1; height: 1px; background: var(--gold); opacity: .6; }
+.orn i { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+p { margin: 0; }
+
+.hero { padding-top: 40px; }
+.eyebrow { font-size: .74rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); font-weight: 500; max-width: 26ch; margin: 0 auto 28px; text-wrap: balance; }
+.arch { width: min(250px, 72%); aspect-ratio: 3 / 4; margin: 0 auto 30px; padding: 8px; border: 1px solid var(--gold); border-radius: 999px 999px 14px 14px; }
+.arch-in { width: 100%; height: 100%; border-radius: 999px 999px 8px 8px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(170deg, #F6E8C6 0%, #EFD9A4 55%, #E5C98A 100%); position: relative; }
+.arch-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch-in span { font-family: var(--f-script); font-size: clamp(3.4rem, 17vw, 4.8rem); color: var(--wine); line-height: 1; }
+.names { font-family: var(--f-script); font-weight: 400; color: var(--wine); font-size: clamp(3rem, 14vw, 4.4rem); line-height: 1.05; margin: 0; }
+.names .amp { display: block; font-size: .5em; color: var(--gold); line-height: 1.1; }
+.date-line { margin-top: 22px; font-family: var(--f-serif); font-size: 1.35rem; letter-spacing: .04em; }
+.date-line small { display: block; margin-top: 4px; font-family: var(--f-sans); font-size: .72rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 400px; margin: 0 auto; }
+.cd { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 14px 4px 10px; }
+.cd b { display: block; font-family: var(--f-serif); font-weight: 500; font-size: 2rem; line-height: 1; color: var(--wine); font-variant-numeric: tabular-nums; }
+.cd span { display: block; margin-top: 6px; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.cd-note { margin-top: 18px; font-family: var(--f-serif); font-style: italic; font-size: 1.15rem; color: var(--muted); }
+
+.lead { font-family: var(--f-serif); font-size: 1.3rem; line-height: 1.55; max-width: 34ch; margin: 0 auto; text-wrap: pretty; }
+
+.savedate { width: min(280px, 82%); margin: 0 auto 26px; padding: 34px 20px 30px; border: 1px solid var(--gold); border-radius: 999px 999px 14px 14px; background: linear-gradient(180deg, var(--paper), #F6EAD0); }
+.savedate .sd-k { font-size: .66rem; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+.savedate .sd-day { font-family: var(--f-serif); font-size: 4.6rem; line-height: 1; color: var(--gold-deep); margin-top: 8px; font-variant-numeric: lining-nums; }
+.savedate .sd-month { font-family: var(--f-serif); font-size: 1.5rem; }
+.savedate .sd-dow { margin-top: 10px; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 24px; border-radius: 999px; border: 1px solid transparent; font: 500 .74rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #FFF8E8; background: linear-gradient(135deg, #7A5A22, #98722C); box-shadow: 0 8px 18px rgba(122, 90, 34, .25); cursor: pointer; }
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { background: transparent; color: var(--gold-deep); border-color: var(--gold); box-shadow: none; }
+.btn svg { width: 15px; height: 15px; flex: none; }
+
+.bismillah { margin: 0 0 14px; font-family: var(--f-ar); font-size: 1.7rem; line-height: 1.6; color: var(--gold-deep); }
+.bless { margin: 0; padding: 28px 0; }
+.bless:first-child { padding-top: 0; }
+.bless + .bless { border-top: 1px dashed var(--line); }
+.bless .ar { margin: 0; font-family: var(--f-ar); font-size: 1.6rem; line-height: 2.05; color: var(--ink); text-wrap: balance; }
+.bless .fr { margin: 8px auto 0; max-width: 34ch; font-family: var(--f-serif); font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--muted); }
+.bless figcaption { margin-top: 10px; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 28px 22px; box-shadow: 0 14px 34px rgba(110, 80, 30, .08); }
+.map-frame { margin: 0 0 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; max-width: 100%; background: #F3E8CF; }
+.map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-art { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto 14px; }
+.venue { font-family: var(--f-serif); font-size: 1.7rem; line-height: 1.2; }
+.addr { color: var(--muted); margin: 4px 0 22px; }
+
+.contact + .contact { margin-top: 22px; padding-top: 22px; border-top: 1px dashed var(--line); }
+.c-name { font-family: var(--f-serif); font-style: italic; font-size: 1.4rem; line-height: 1.2; }
+.c-role { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+.c-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin-top: 12px; }
+.c-num { font-variant-numeric: tabular-nums; letter-spacing: .04em; user-select: all; }
+
+footer { text-align: center; padding: 44px 0 56px; border-top: 1px solid var(--line); }
+footer .f-names { font-family: var(--f-script); font-size: 2.6rem; color: var(--wine); line-height: 1.1; }
+footer .f-date { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.demo { margin: 0 auto 28px; max-width: 400px; padding: 12px 16px; border: 1px dashed var(--gold); border-radius: 12px; color: var(--muted); font-size: .88rem; text-align: center; }
+
+@media (max-width: 380px) {
+  .countdown { gap: 6px; }
+  .cd b { font-size: 1.6rem; }
+  .cd span { letter-spacing: .12em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .env-seal { animation: none; }
+  .env-flap, .env-letter, .env-seal, .gate { transition-duration: .01s; transition-delay: 0s; }
+}
+</style>
+
+<div class="gate" id="gate">
+  <div class="gate-kicker">Vous êtes invité·e</div>
+  <div class="gate-names" id="gate-names"></div>
+  <button class="env" id="env" type="button" aria-label="Ouvrir l'invitation">
+    <span class="env-back"></span>
+    <span class="env-letter" id="env-letter"></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="env-seal" id="env-seal"></span>
+  </button>
+  <div class="gate-hint">Touchez le sceau pour ouvrir</div>
+</div>
+
+<div class="intro" id="intro" hidden>
+  <video id="intro-video" playsinline preload="auto"></video>
+  <button class="skip" id="skip" type="button">Passer</button>
+</div>
+
+<main class="wrap" id="main">
+
+  <section class="hero">
+    <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="eyebrow" id="eyebrow"></p>
+    <div class="arch"><div class="arch-in" id="arch"></div></div>
+    <h1 class="names" id="names"></h1>
+    <p class="date-line" id="date-line"></p>
+  </section>
+
+  <section>
+    <p class="kicker">Le grand jour approche</p>
+    <h2>Compte à rebours</h2>
+    <div class="orn"><i></i></div>
+    <div class="countdown" role="timer" aria-live="off">
+      <div class="cd"><b id="cd-d">00</b><span>Jours</span></div>
+      <div class="cd"><b id="cd-h">00</b><span>Heures</span></div>
+      <div class="cd"><b id="cd-m">00</b><span>Min</span></div>
+      <div class="cd"><b id="cd-s">00</b><span>Sec</span></div>
+    </div>
+    <p class="cd-note" id="cd-note"></p>
+  </section>
+
+  <section>
+    <p class="lead" id="message"></p>
+  </section>
+
+  <section id="poster-sec" hidden>
+    <p class="kicker">Le faire-part</p>
+    <div class="orn"><i></i></div>
+    <div class="poster"><img id="poster" alt="Affiche du mariage de Mr et Mrs Hijazi"></div>
+  </section>
+
+  <section>
+    <p class="kicker">Réservez ce jour</p>
+    <h2>La date</h2>
+    <div class="orn"><i></i></div>
+    <div class="savedate">
+      <div class="sd-k">Save the date</div>
+      <div class="sd-day" id="sd-day"></div>
+      <div class="sd-month" id="sd-month"></div>
+      <div class="sd-dow" id="sd-dow"></div>
+    </div>
+    <a class="btn ghost" id="gcal" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      Ajouter à Google Agenda
+    </a>
+  </section>
+
+  <section id="bless-sec">
+    <p class="kicker">Invocations</p>
+    <h2>Bénédictions</h2>
+    <div class="orn"><i></i></div>
+    <div id="blessings"></div>
+  </section>
+
+  <section>
+    <p class="kicker">Le chemin jusqu'à nous</p>
+    <h2>Le lieu</h2>
+    <div class="orn"><i></i></div>
+    <div class="card">
+      <div class="map-frame" id="map-frame" hidden><iframe id="map" title="Carte du lieu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <svg id="map-art" class="map-art" viewBox="0 0 280 150" fill="none" stroke="#B58E42" stroke-width="1.5" aria-hidden="true">
+        <path d="M18 128 C 60 118, 70 96, 108 98 S 168 112, 190 84" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <path d="M14 134 l5 -9 l5 9 l-5 -3 z" fill="#B58E42" stroke="none"/>
+        <g transform="translate(168 18)">
+          <path d="M0 100 H100"/>
+          <path d="M22 100 V62 a28 28 0 0 1 56 0 V100"/>
+          <path d="M42 100 V84 a8 8 0 0 1 16 0 V100"/>
+          <path d="M50 34 V22"/>
+          <path d="M54 6 A7 7 0 1 0 54 20 A8 8 0 0 1 54 6 Z" fill="#B58E42" transform="rotate(35 50 13)"/>
+          <path d="M4 100 V52 L9 40 L14 52 V100"/>
+          <path d="M9 40 V31"/>
+          <path d="M2 62 H16"/>
+          <path d="M86 100 V52 L91 40 L96 52 V100"/>
+          <path d="M91 40 V31"/>
+          <path d="M84 62 H98"/>
+        </g>
+      </svg>
+      <div class="venue" id="venue"></div>
+      <p class="addr" id="addr"></p>
+      <div class="c-row" style="margin-top:0">
+      <a class="btn" id="route" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+        Voir l'itinéraire
+      </a>
+      <a class="btn ghost" id="waze" href="#" target="_blank" rel="noopener" hidden>Waze</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Nous sommes à votre écoute</p>
+    <h2>Une question ?</h2>
+    <div class="orn"><i></i></div>
+    <div class="card" id="contacts"></div>
+  </section>
+
+  <footer>
+    <div class="f-names" id="f-names"></div>
+    <div class="f-date" id="f-date"></div>
+  </footer>
+
+  <p class="demo" id="demo" hidden>Aperçu : l'heure de l'événement est un exemple à remplacer.</p>
+</main>
+
+<script>
+/* Tout ce qui change d'une invitation à l'autre est ici. */
+var CONFIG = {
+  demo: false,
+  line1: "Mr & Mrs",
+  line2: "Hijazi",
+  mono: "H",
+  eyebrow: "Avec la bénédiction de nos familles",
+  photo: "",
+  poster: "assets/affiche.jpg",
+  video: "assets/mariee.mp4",
+  mapUrl: "https://maps.google.com/?q=14.708900,-17.443079",
+  lat: 14.708900,
+  lng: -17.443079,
+  mapEmbed: true,
+  mapEmbedUrl: "",
+  startISO: "2026-12-13T17:00:00Z",
+  endISO: "2026-12-13T23:00:00Z",
+  dateLong: "Dimanche 13 décembre 2026, Inchallah",
+  dateShort: "13 décembre 2026",
+  dow: "dimanche",
+  day: "13",
+  month: "Décembre 2026",
+  timeLine: "à 17h00",
+  venue: "HLM5",
+  address: "Juste derrière l'hôpital de la Corniche",
+  mapQuery: "HLM 5, hôpital de la Corniche, Dakar",
+  message: "Deux cœurs… Une seule âme… Pour toujours… Nous serions honorés de vous compter parmi nous pour célébrer ce jour. Votre présence sera notre plus beau cadeau.",
+  blessings: [
+    {
+      ar: "بَارَكَ اللَّهُ لَهُمَا وَبَارَكَ عَلَيْهِمَا وَجَمَعَ بَيْنَهُمَا فِي خَيْرٍ",
+      fr: "Qu'Allah les bénisse, répande Ses bénédictions sur eux et les unisse dans le bien.",
+      src: "Invocation pour les mariés, d'après un hadith (Abou Daoud, At-Tirmidhi)"
+    },
+    {
+      ar: "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+      fr: "Et parmi Ses signes, Il a créé de vous, pour vous, des épouses pour que vous trouviez auprès d'elles la tranquillité. Il a mis entre vous de l'affection et de la bonté.",
+      src: "Sourate Ar-Rûm, 30:21"
+    },
+    {
+      ar: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+      fr: "Seigneur, fais que nos épouses et nos descendants soient la joie de nos yeux, et fais de nous des guides pour les pieux.",
+      src: "Sourate Al-Furqân, 25:74"
+    }
+  ],
+  contacts: [
+    { name: "Menda", role: "", phone: "+221 77 549 81 29" }
+  ]
+};
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var C = CONFIG, mono = C.mono, couple = C.line1 + ' ' + C.line2;
+  var digits = function (p) { return String(p).replace(/\D/g, ''); };
+
+  /* Fill the page */
+  $('#gate-names').textContent = couple;
+  $('#env-letter').textContent = mono;
+  $('#env-seal').textContent = mono;
+  $('#eyebrow').textContent = C.eyebrow;
+  $('#arch').innerHTML = C.photo ? '<img src="' + esc(C.photo) + '" alt="' + esc(couple) + '">' : '<span>' + esc(mono) + '</span>';
+  $('#names').innerHTML = '<span class="amp">' + esc(C.line1) + '</span>' + esc(C.line2);
+  $('#date-line').innerHTML = esc(C.dateLong) + '<small>' + esc([C.timeLine, C.venue].filter(Boolean).join(' · ')) + '</small>';
+  $('#message').textContent = C.message;
+  $('#sd-day').textContent = C.day;
+  $('#sd-month').textContent = C.month;
+  $('#sd-dow').textContent = C.dow;
+  $('#venue').textContent = C.venue;
+  $('#addr').textContent = C.address;
+  var hasPin = C.lat !== '' && C.lng !== '';
+  var mapQ = hasPin ? (C.lat + ',' + C.lng) : C.mapQuery;
+  $('#route').href = C.mapUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQ));
+  if (hasPin) { $('#waze').href = 'https://waze.com/ul?ll=' + encodeURIComponent(C.lat + ',' + C.lng) + '&navigate=yes'; $('#waze').hidden = false; }
+  if (C.mapEmbed) {
+    $('#map').src = C.mapEmbedUrl || ('https://maps.google.com/maps?q=' + encodeURIComponent(mapQ) + '&z=16&output=embed');
+    $('#map-frame').hidden = false;
+    $('#map-art').hidden = true;
+  }
+  $('#f-names').textContent = couple;
+  $('#f-date').textContent = C.dateShort;
+  if (C.demo) $('#demo').hidden = false;
+  if (C.poster) { $('#poster').src = C.poster; $('#poster-sec').hidden = false; }
+
+  var fmt = function (iso) { return iso.replace(/[-:]/g, '').replace(/\.\d+/, ''); };
+  $('#gcal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Mariage ' + C.line2)
+    + '&dates=' + fmt(C.startISO) + '/' + fmt(C.endISO)
+    + '&location=' + encodeURIComponent(C.venue + ', ' + C.address);
+
+  $('#blessings').innerHTML = C.blessings.map(function (b) {
+    return '<figure class="bless"><blockquote class="ar" lang="ar" dir="rtl">' + esc(b.ar) + '</blockquote><p class="fr">' + esc(b.fr) + '</p><figcaption>' + esc(b.src) + '</figcaption></figure>';
+  }).join('');
+  if (!C.blessings.length) $('#bless-sec').hidden = true;
+
+  var waIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8z"/></svg>';
+  $('#contacts').innerHTML = '<p style="margin-bottom:22px;color:var(--muted)">Pour toute question, un mot ou un coup de main, nous sommes là pour vous.</p>'
+    + C.contacts.map(function (c) {
+      return '<div class="contact"><div class="c-name">' + esc(c.name) + '</div>' + (c.role ? '<div class="c-role">' + esc(c.role) + '</div>' : '')
+        + '<div class="c-row"><span class="c-num">' + esc(c.phone) + '</span>'
+        + '<a class="btn" href="https://wa.me/' + digits(c.phone) + '" target="_blank" rel="noopener">' + waIcon + 'WhatsApp</a></div></div>';
+    }).join('');
+
+  /* Countdown */
+  var target = new Date(C.startISO).getTime();
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var s = Math.floor(diff / 1000);
+    $('#cd-d').textContent = pad(Math.floor(s / 86400));
+    $('#cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('#cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    $('#cd-s').textContent = pad(s % 60);
+    $('#cd-note').textContent = diff > 0 ? 'avant de célébrer ensemble' : 'C’est aujourd’hui, ou c’était hier : merci d’avoir partagé ce moment.';
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* Envelope */
+  var gate = $('#gate'), env = $('#env'), main = $('#main'), root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('locked');
+  main.inert = true;
+  var opened = false, started = false;
+  var intro = $('#intro'), vid = $('#intro-video');
+  function reveal() {
+    gate.classList.add('done');
+    intro.classList.remove('show');
+    main.inert = false;
+    root.classList.remove('locked');
+    window.scrollTo(0, 0);
+    try { vid.pause(); } catch (e) {}
+    setTimeout(function () { gate.hidden = true; intro.hidden = true; }, 900);
+  }
+  function playIntro() {
+    started = true;
+    var finished = false;
+    var done = function () { if (finished) return; finished = true; reveal(); };
+    intro.hidden = false;
+    void intro.offsetWidth;
+    intro.classList.add('show');
+    vid.onended = done;
+    vid.onerror = done;
+    $('#skip').onclick = done;
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {
+      vid.muted = true;
+      var q = vid.play();
+      if (q && q.catch) q.catch(done);
+    });
+  }
+  env.addEventListener('click', function () {
+    if (opened) return;
+    opened = true;
+    env.classList.add('open');
+    if (C.video) {
+      vid.src = C.video;
+      vid.load();
+      var u = vid.play();
+      if (u && u.then) u.then(function () { if (!started) { vid.pause(); vid.currentTime = 0; } }).catch(function () {});
+    }
+    setTimeout(C.video ? playIntro : reveal, reduce ? 50 : 1500);
+  });
+  env.focus({ preventScroll: true });
+
+})();
+</script>
+
+</html>
